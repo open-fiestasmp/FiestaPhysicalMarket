@@ -1,0 +1,173 @@
+# Buy-only, static emerald catalog. Prices are base prices; the configured
+# shop fee is shown separately and paid from the player's digital bank.
+items:
+  oak_log:
+    material: OAK_LOG
+    amount: 16
+    price-emeralds: 4
+    category: Building
+  spruce_log:
+    material: SPRUCE_LOG
+    amount: 16
+    price-emeralds: 4
+    category: Building
+  birch_log:
+    material: BIRCH_LOG
+    amount: 16
+    price-emeralds: 4
+    category: Building
+  oak_planks:
+    material: OAK_PLANKS
+    amount: 32
+    price-emeralds: 4
+    category: Building
+  cobblestone:
+    material: COBBLESTONE
+    amount: 64
+    price-emeralds: 3
+    category: Building
+  stone:
+    material: STONE
+    amount: 32
+    price-emeralds: 4
+    category: Building
+  dirt:
+    material: DIRT
+    amount: 64
+    price-emeralds: 2
+    category: Building
+  sand:
+    material: SAND
+    amount: 32
+    price-emeralds: 4
+    category: Building
+  glass:
+    material: GLASS
+    amount: 16
+    price-emeralds: 5
+    category: Building
+  bricks:
+    material: BRICKS
+    amount: 16
+    price-emeralds: 8
+    category: Building
+  torch:
+    material: TORCH
+    amount: 32
+    price-emeralds: 2
+    category: Utility
+  lantern:
+    material: LANTERN
+    amount: 8
+    price-emeralds: 5
+    category: Utility
+  chest:
+    material: CHEST
+    amount: 4
+    price-emeralds: 3
+    category: Utility
+  barrel:
+    material: BARREL
+    amount: 4
+    price-emeralds: 4
+    category: Utility
+  crafting_table:
+    material: CRAFTING_TABLE
+    amount: 2
+    price-emeralds: 2
+    category: Utility
+  furnace:
+    material: FURNACE
+    amount: 2
+    price-emeralds: 3
+    category: Utility
+  bucket:
+    material: BUCKET
+    amount: 1
+    price-emeralds: 3
+    category: Utility
+  water_bucket:
+    material: WATER_BUCKET
+    amount: 1
+    price-emeralds: 5
+    category: Utility
+  iron_ingot:
+    material: IRON_INGOT
+    amount: 8
+    price-emeralds: 8
+    category: Mining
+  gold_ingot:
+    material: GOLD_INGOT
+    amount: 8
+    price-emeralds: 12
+    category: Mining
+  coal:
+    material: COAL
+    amount: 16
+    price-emeralds: 4
+    category: Mining
+  lapis_lazuli:
+    material: LAPIS_LAZULI
+    amount: 16
+    price-emeralds: 6
+    category: Mining
+  redstone:
+    material: REDSTONE
+    amount: 16
+    price-emeralds: 5
+    category: Mining
+  diamond:
+    material: DIAMOND
+    amount: 1
+    price-emeralds: 12
+    category: Mining
+  bread:
+    material: BREAD
+    amount: 16
+    price-emeralds: 5
+    category: Food
+  cooked_beef:
+    material: COOKED_BEEF
+    amount: 16
+    price-emeralds: 8
+    category: Food
+  cooked_porkchop:
+    material: COOKED_PORKCHOP
+    amount: 16
+    price-emeralds: 8
+    category: Food
+  golden_carrot:
+    material: GOLDEN_CARROT
+    amount: 8
+    price-emeralds: 12
+    category: Food
+  carrot:
+    material: CARROT
+    amount: 16
+    price-emeralds: 4
+    category: Farming
+  potato:
+    material: POTATO
+    amount: 16
+    price-emeralds: 4
+    category: Farming
+  wheat_seeds:
+    material: WHEAT_SEEDS
+    amount: 16
+    price-emeralds: 3
+    category: Farming
+  sugar_cane:
+    material: SUGAR_CANE
+    amount: 16
+    price-emeralds: 5
+    category: Farming
+  bone_meal:
+    material: BONE_MEAL
+    amount: 16
+    price-emeralds: 4
+    category: Farming
+  book:
+    material: BOOK
+    amount: 4
+    price-emeralds: 4
+    category: Utility

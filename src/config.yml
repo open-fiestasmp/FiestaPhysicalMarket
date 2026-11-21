@@ -1,0 +1,9 @@
+# Keep disabled until the documented release checks have been completed.
+market-enabled: false
+online-fee-owner: 4a831fe8-0550-442b-b35e-78c1b48dcbba
+shop-fee-owner: 4a831fe8-0550-442b-b35e-78c1b48dcbba
+shop-fee-percent: 20
+# Charged against digital balances after 30 full Minecraft days in the Overworld.
+# Valid range is 1-5 percent. Use the conservative 1 percent default.
+bank-monthly-fee-percent: 1
+bank-monthly-period-days: 30

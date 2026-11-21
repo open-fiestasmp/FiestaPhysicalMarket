@@ -1,0 +1,27 @@
+name: FiestaPhysicalMarket
+version: 0.2.0
+main: com.fiesta.auction.FiestaMarketPlugin
+api-version: '1.21'
+depend: [PlaceholderAPI, AuthMe]
+commands:
+  fiestamarket:
+    description: Manage your listings or inspect market recovery status
+  fiestashop:
+    description: Open the emerald shop, listings, or create a local shop barrel
+    aliases: [shop]
+  fiestabank:
+    description: Manage your physical and digital emerald bank
+    aliases: [bank, ebank, emeraldbank]
+  fiestalistings:
+    description: Open the online player market
+    aliases: [market]
+  fiestaah:
+    description: Open auctions or create an auction barrel
+    aliases: [ah, auction, auctionhouse]
+  fiestaclaims:
+    description: Collect market claims
+    aliases: [claims]
+permissions:
+  fiestamarket.admin:
+    description: Inspect market recovery status
+    default: op
