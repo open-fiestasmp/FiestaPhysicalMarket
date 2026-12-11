@@ -16,8 +16,10 @@ rebuild and test against the exact server version before using another version.
 - A configurable 1–5% bank fee is charged every 30 Overworld Minecraft days
   (720,000 full world ticks by default). The default fee is 1%; offline player
   balances are included. Configure the fee recipient for your own server.
-- `/shop` opens a 34-item, buy-only catalog paid from the digital bank. The
-  configured shop surcharge is shown before purchase confirmation.
+- `/shop` opens a 35-item, buy-only catalog paid from the digital bank. The
+  configured shop surcharge is shown before purchase confirmation. The free
+  Claim Shovel right-clicks the normal `/claim` command and keeps the claim
+  plugin's permission and chunk-limit checks.
 - `/market` and `/shop market` open player listings. `/ah` opens auctions.
   Players can also create physical market/auction barrels and collect payouts
   with `/claims`.

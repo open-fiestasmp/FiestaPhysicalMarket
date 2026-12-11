@@ -91,6 +91,11 @@ items:
     amount: 1
     price-emeralds: 5
     category: Utility
+  claim_shovel:
+    material: GOLDEN_SHOVEL
+    amount: 1
+    price-emeralds: 0
+    category: Utility
   iron_ingot:
     material: IRON_INGOT
     amount: 8

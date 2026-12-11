@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Added a free Claim Shovel to `/shop`; right-click runs the player's normal
+  `/claim` command.
+- Allowed zero-price catalog items without debiting the bank.
+
 ## 0.2.0
 
 - Added a persistent digital emerald bank with journaled physical deposits and

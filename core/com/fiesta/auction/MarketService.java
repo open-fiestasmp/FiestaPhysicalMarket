@@ -76,7 +76,7 @@ public final class MarketService {
   requireMainThread();requireClearCursor(p);requireRecovered(p);
   if(item==null||item.getType().isAir()||item.getAmount()<=0)throw new IOException("Invalid shop item.");
   long total;try{total=Math.addExact(priceMilli,feeMilli);}catch(ArithmeticException ex){throw new IOException("Shop price is too large.",ex);}
-  if(priceMilli<=0||feeMilli<0||bankBalanceMilli(p)<total)throw new IOException("Your digital bank does not have enough emeralds.");
+  if(priceMilli<0||feeMilli<0||bankBalanceMilli(p)<total)throw new IOException("Your digital bank does not have enough emeralds.");
   String feeOwner=bankOwner(feeRecipient);long recipientBalance=ledger.bankBalanceMilli(feeOwner);
   if(recipientBalance>AuctionLedger.MAX_BANK_MILLIEMERALDS-feeMilli)throw new IOException("The shop fee account is full. Staff must resolve this before purchases resume.");
   ItemStack[] before=p.getInventory().getStorageContents();

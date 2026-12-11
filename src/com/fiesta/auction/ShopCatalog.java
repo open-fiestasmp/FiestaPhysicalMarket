@@ -32,7 +32,7 @@ public final class ShopCatalog {
   for(String id:section.getKeys(false)){
    ConfigurationSection item=section.getConfigurationSection(id);if(item==null)throw new IOException("Invalid shop entry: "+id);
    Material material=Material.matchMaterial(item.getString("material",""));int amount=item.getInt("amount",0);int price=item.getInt("price-emeralds",0);String category=item.getString("category","General");
-   if(!id.matches("[a-z0-9_-]{1,32}")||!ids.add(id)||material==null||!material.isItem()||material.isAir()||amount<1||amount>material.getMaxStackSize()||price<1||price>1_000_000||category==null||category.isBlank())throw new IOException("Invalid shop entry: "+id);
+   if(!id.matches("[a-z0-9_-]{1,32}")||!ids.add(id)||material==null||!material.isItem()||material.isAir()||amount<1||amount>material.getMaxStackSize()||price<0||price>1_000_000||category==null||category.isBlank())throw new IOException("Invalid shop entry: "+id);
    entries.add(new Entry(id,material,amount,price,category));
   }
   if(entries.isEmpty())throw new IOException("Shop catalog is empty");

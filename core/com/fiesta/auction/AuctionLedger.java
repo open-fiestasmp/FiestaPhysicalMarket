@@ -75,7 +75,7 @@ public final class AuctionLedger {
   change(()->{if(state.processed.contains(operationId))return null;long current=balance(id);require(current>=amount,"Insufficient bank balance");putBalance(id,current-amount);markProcessed(operationId);return null;});
  }
  public synchronized void bankShopPurchase(String owner,String feeOwner,long priceMilli,long feeMilli,String operationId)throws IOException{
-  owner=bankOwner(owner);feeOwner=bankOwner(feeOwner);priceMilli=bankAmount(priceMilli);require(feeMilli>=0&&feeMilli<=MAX_BANK_MILLIEMERALDS,"Invalid shop fee");
+  owner=bankOwner(owner);feeOwner=bankOwner(feeOwner);require(priceMilli>=0&&priceMilli<=MAX_BANK_MILLIEMERALDS,"Invalid shop price");require(feeMilli>=0&&feeMilli<=MAX_BANK_MILLIEMERALDS,"Invalid shop fee");
   final String buyer=owner,recipient=feeOwner;final long price=priceMilli,fee=feeMilli;final long total=Math.addExact(price,fee);
   change(()->{if(state.processed.contains(operationId))return null;long current=balance(buyer);require(current>=total,"Insufficient bank balance");putBalance(buyer,current-total);if(fee>0)putBalance(recipient,Math.addExact(balance(recipient),fee));markProcessed(operationId);return null;});
  }
