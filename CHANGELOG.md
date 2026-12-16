@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Center the shop controls and show the emerald bank balance at the top.
+- Route `/shop` to the emerald catalog when a legacy DeluxeMenus shop is present.
+
 ## 0.3.0
 
 - Added a free Claim Shovel to `/shop`; right-click runs the player's normal
