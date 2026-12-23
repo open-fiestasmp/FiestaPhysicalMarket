@@ -3,6 +3,7 @@ import com.fiesta.auction.InventoryJournal;
 import com.fiesta.auction.MarketDispatcher;
 import com.google.gson.Gson;
 import java.nio.file.Files;
+import java.nio.file.attribute.FileTime;
 import java.util.UUID;
 
 public final class BankLedgerTest {
@@ -19,7 +20,10 @@ public final class BankLedgerTest {
   check(ledger.nextBankFeeWorldTime()==firstTime+period,"first fee is scheduled one Minecraft month later");
   ledger.bankDeposit(buyer,100_000L,"deposit-1");ledger.bankDeposit(buyer,100_000L,"deposit-1");
   check(ledger.bankBalanceMilli(buyer)==100_000L,"deposit replay is idempotent");
-  check(ledger.settleBankFees(firstTime+period-1,period,1,owner).periods==0,"fee does not run early");
+  FileTime unchanged=FileTime.fromMillis(1_000_000_000L);
+  Files.setLastModifiedTime(ledgerFile,unchanged);
+  for(int i=0;i<100;i++)check(ledger.settleBankFees(firstTime+period-1,period,1,owner).periods==0,"fee does not run early");
+  check(Files.getLastModifiedTime(ledgerFile).equals(unchanged),"idle fee checks must not rewrite the ledger");
   AuctionLedger.BankFeeSettlement first=ledger.settleBankFees(firstTime+period,period,1,owner);
   check(first.periods==1&&ledger.bankBalanceMilli(buyer)==99_000L,"one percent fee on first due world tick");
   check(ledger.bankBalanceMilli(owner)==1_000L&&first.feesMilli.get(buyer)==1_000L,"fee credited to owner account");

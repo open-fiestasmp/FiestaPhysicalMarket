@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Skip ledger writes when the next bank fee is not due.
+
 ## 0.3.1
 
 - Center the shop controls and show the emerald bank balance at the top.
