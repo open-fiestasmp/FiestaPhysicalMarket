@@ -82,9 +82,9 @@ public final class AuctionLedger {
  /** Charge fees against world-time months; fractional milli-emerald fees carry forward per account. */
  public synchronized BankFeeSettlement settleBankFees(long worldTime,long periodTicks,int percent,String feeOwner)throws IOException{
   require(worldTime>=0&&periodTicks>0&&percent>=1&&percent<=5,"Invalid bank fee policy");feeOwner=bankOwner(feeOwner);final String recipient=feeOwner;
+  if(state.nextBankFeeWorldTime>0&&worldTime<state.nextBankFeeWorldTime)return new BankFeeSettlement(false,0,Map.of());
   return change(()->{
    if(state.nextBankFeeWorldTime<=0){state.nextBankFeeWorldTime=Math.addExact(worldTime,periodTicks);return new BankFeeSettlement(true,0,Map.of());}
-   if(worldTime<state.nextBankFeeWorldTime)return new BankFeeSettlement(false,0,Map.of());
    Map<String,Long> fees=new LinkedHashMap<>();long periods=0;
    while(worldTime>=state.nextBankFeeWorldTime&&periods<100_000){
     long totalThisPeriod=0;
